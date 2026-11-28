@@ -240,6 +240,7 @@
     .project-card:nth-child(3) { animation-delay: .3s; }
     .project-card:nth-child(4) { animation-delay: .4s; }
     .project-card:nth-child(5) { animation-delay: .5s; }
+    .project-card:nth-child(6) { animation-delay: .6s; }
 
     .project-card:hover {
       transform: translateY(-4px);
@@ -369,6 +370,15 @@
     }
 
     .project-card:hover .art-arm img { transform: scale(1.035); }
+
+    .art-outreach {
+      background:
+        radial-gradient(circle at 50% 55%, rgba(94, 230, 168, .24), transparent 62%),
+        #071b12;
+    }
+
+    .art-outreach::before { border-color: rgba(94, 230, 168, .28); }
+    .art-outreach::after { border-color: rgba(94, 230, 168, .14); }
 
     .card-content {
       display: flex;
@@ -552,7 +562,7 @@
       <div class="projects-head">
         <div class="section-label">
           <h2 id="projects-title">Explore projects</h2>
-          <span class="project-count" id="project-count">05 projects</span>
+          <span class="project-count" id="project-count">06 projects</span>
         </div>
         <label class="search-wrap">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"></circle><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
@@ -566,14 +576,14 @@
             <img class="insect-logo" src="assets/pyinsect-logo.svg" alt="">
           </div>
           <div class="card-content">
-            <div class="card-meta"><span class="card-index">01 / 05</span><span>AI &amp; nature</span></div>
+            <div class="card-meta"><span class="card-index">01 / 06</span><span>AI &amp; nature</span></div>
             <h3>PyInsect</h3>
             <p>An AI project exploring the world of insects.</p>
             <div class="card-action"><span>Launch project</span><span class="arrow" aria-hidden="true">↗</span></div>
           </div>
         </a>
 
-        <a class="project-card" href="https://wizkidzai.github.io/pyinsect/datacollector/" target="_blank" rel="noopener noreferrer" aria-label="Open PyInsect Data Collector web app in a new tab">
+        <a class="project-card" href="https://chauhanmishika0602-pixel.github.io/pyinsect/datacollector/" target="_blank" rel="noopener noreferrer" aria-label="Open PyInsect Data Collector web app in a new tab">
           <div class="card-art art-hardware" aria-hidden="true">
             <svg class="hardware-svg" viewBox="0 0 120 100" fill="none" stroke-linecap="round" stroke-linejoin="round">
               <defs>
@@ -591,7 +601,7 @@
             </svg>
           </div>
           <div class="card-content">
-            <div class="card-meta"><span class="card-index">02 / 05</span><span>Hardware</span></div>
+            <div class="card-meta"><span class="card-index">02 / 06</span><span>Hardware</span></div>
             <h3>PyInsect Data Collector</h3>
             <p>A web app that builds photo datasets of insects with a turntable.</p>
             <div class="card-action"><span>Open web app</span><span class="arrow" aria-hidden="true">↗</span></div>
@@ -608,7 +618,7 @@
             </svg>
           </div>
           <div class="card-content">
-            <div class="card-meta"><span class="card-index">03 / 05</span><span>AI testing</span></div>
+            <div class="card-meta"><span class="card-index">03 / 06</span><span>AI testing</span></div>
             <h3>PyInsect Benchmark</h3>
             <p>See how PyInsect compares with other AI at identifying insects.</p>
             <div class="card-action"><span>Open web app</span><span class="arrow" aria-hidden="true">↗</span></div>
@@ -620,7 +630,7 @@
             <img src="assets/grip-ai-arm-team.png" alt="">
           </div>
           <div class="card-content">
-            <div class="card-meta"><span class="card-index">04 / 05</span><span>Robotics</span></div>
+            <div class="card-meta"><span class="card-index">04 / 06</span><span>Robotics</span></div>
             <h3>Grip AI Arm</h3>
             <p>An AI and robotics project built by our team.</p>
             <div class="card-action"><span>Launch project</span><span class="arrow" aria-hidden="true">↗</span></div>
@@ -639,10 +649,28 @@
             </svg>
           </div>
           <div class="card-content">
-            <div class="card-meta"><span class="card-index">05 / 05</span><span>History</span></div>
+            <div class="card-meta"><span class="card-index">05 / 06</span><span>History</span></div>
             <h3>Journey to Angkor Wat</h3>
             <p>An interactive journey to the famous temple of Angkor Wat.</p>
             <div class="card-action"><span>Launch project</span><span class="arrow" aria-hidden="true">↗</span></div>
+          </div>
+        </a>
+        <a class="project-card" href="https://daharwalprisha-star.github.io/grip-ai/" target="_blank" rel="noopener noreferrer" aria-label="Open GRiP AI outreach website in a new tab">
+          <div class="card-art art-outreach" aria-hidden="true">
+            <svg class="hardware-svg" viewBox="0 0 120 100" fill="none" stroke="#5ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M60 24V12"/>
+              <circle cx="60" cy="9" r="4" fill="#d3f36b" stroke="none"/>
+              <rect x="28" y="24" width="64" height="48" rx="14" fill="rgba(94,230,168,.12)"/>
+              <circle cx="47" cy="46" r="6" fill="#5ee6a8" stroke="none"/>
+              <circle cx="73" cy="46" r="6" fill="#5ee6a8" stroke="none"/>
+              <path d="M49 60q11 7 22 0M18 40v16M102 40v16M42 84h36M52 72v12M68 72v12"/>
+            </svg>
+          </div>
+          <div class="card-content">
+            <div class="card-meta"><span class="card-index">06 / 06</span><span>Outreach</span></div>
+            <h3>GRiP AI</h3>
+            <p>Girls in Robotics and Physical AI: our team's outreach website.</p>
+            <div class="card-action"><span>Visit website</span><span class="arrow" aria-hidden="true">↗</span></div>
           </div>
         </a>
         <p class="empty-state" id="empty-state">No projects match that search. Try another name.</p>
