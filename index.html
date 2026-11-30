@@ -474,6 +474,43 @@
     .info-card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 650; letter-spacing: -.02em; }
     .info-card p, .info-card ul { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
     .info-card ul { padding-left: 18px; }
+    /* Word clouds, side by side. A lower rank number means more important, so bigger words */
+    .cloud-cards { position: relative; left: 50%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: calc(100vw - 64px); translate: -50% 0; }
+    .cloud-card { display: flex; container-type: inline-size; flex-direction: column; padding: 18px 16px 20px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(180deg, #1c2018, var(--panel)); text-align: center; }
+    .cloud-card h3 { margin: 0; color: var(--ink); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .cloud-card .cloud { display: flex; flex: 1; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center; gap: 3.2cqw 4cqw; min-height: 170px; margin: 0; padding: 14px 0 0; list-style: none; font-family: var(--font); font-weight: 750; letter-spacing: -.02em; }
+    .cloud-card .cloud li { max-width: 100%; font-size: clamp(11px, calc((7.4 - var(--rank) * .54) * 1cqw), 40px); line-height: 1.15; rotate: var(--tilt); }
+    .cloud-card.teach .cloud { gap: 6cqw; }
+    .cloud-card.teach .cloud li { font-size: min(40px, calc((7.4 - var(--rank) * .8) * 1cqw)); text-wrap: balance; }
+
+    /* The words pop in one by one (most important first), then keep drifting gently */
+    @keyframes word-pop { from { opacity: 0; scale: .2; } 70% { opacity: 1; scale: 1.12; } to { opacity: 1; scale: 1; } }
+    @keyframes word-float { from { translate: calc(var(--drift) * -1) var(--bob); } to { translate: var(--drift) calc(var(--bob) * -1); } }
+    .cloud-cards.waiting li { opacity: 0; }
+    .cloud-cards.go .cloud li {
+      animation:
+        word-pop .6s ease-out calc(var(--rank) * .12s) both,
+        word-float calc(1.6s + var(--rank) * .17s) ease-in-out calc(var(--rank) * -.7s) infinite alternate,
+        shimmer 6s linear infinite;
+    }
+    /* How far each word travels sideways (drift) and up and down (bob); neighbours go different ways */
+    .cloud-card .cloud li { --drift: 7px; --bob: 5px; position: relative; cursor: zoom-in; transition: transform .25s ease; }
+    .cloud-card .cloud li:nth-child(even) { --drift: -7px; }
+    .cloud-card .cloud li:nth-child(3n) { --bob: -6px; }
+    /* The same flowing colours as "creation." in the heading (same gradient, same "shimmer" animation) */
+    .cloud-card .cloud li {
+      background: linear-gradient(100deg, var(--lime), #fff6a8, var(--orange), #ff7ad9, var(--blue), var(--lime));
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--lime);
+      animation: shimmer 6s linear infinite;
+    }
+    /* Zoom with "transform": the animations use "scale" and "translate", so they can't cancel it */
+    .cloud-card .cloud li:hover { z-index: 2; transform: scale(1.45); filter: drop-shadow(0 3px 8px #000); animation-play-state: paused, paused, running; }
+    @media (max-width: 600px) { .cloud-cards { grid-template-columns: minmax(0, 1fr); width: calc(100vw - 32px); } }
+    @media (prefers-reduced-motion: reduce) { .cloud-cards li { opacity: 1 !important; animation: none !important; } }
     .info-face { display: grid; width: 72px; height: 72px; margin-bottom: 14px; place-items: center; border: 1px solid rgba(211, 243, 107, .4); border-radius: 50%; background: rgba(211, 243, 107, .08); color: var(--lime); font-size: 22px; font-weight: 700; object-fit: cover; }
     .info-card .info-sub { margin-bottom: 10px; color: var(--lime); font-size: 12px; }
 
@@ -864,20 +901,29 @@
 
     <section class="info" aria-labelledby="places-title">
       <h2 id="places-title">Places we went</h2>
-      <ul class="info-grid">
-        <li class="info-card">
-          <h3>Expert visits</h3>
-          <ul><li>Hillsboro Public Works office</li><li>Oregon Department of Agriculture</li><li>Jackson Bottom Wetlands</li><li>Portland State University</li><li>Nehalem Bay State Park</li><li>Fulcrum Technologies</li></ul>
-        </li>
-        <li class="info-card">
-          <h3>Outreach events</h3>
-          <ul><li>Bethany Village Summer Concert (July)</li><li>Central Library (August)</li><li>Bethany Library Annex (August)</li><li>Top Spec Equine</li></ul>
-        </li>
-        <li class="info-card">
+      <div class="cloud-cards">
+        <div class="cloud-card teach">
           <h3>Teaching and mentoring</h3>
-          <ul><li>Mooberry Elementary, Hillsboro: mentored an FLL Explore team</li><li>TPMS Summer Camp Voyage: teaching assistants</li></ul>
-        </li>
-      </ul>
+          <ul class="cloud" aria-label="Teaching and mentoring, most important first">
+            <li style="--rank: 1; --tilt: -3deg; order: 0">Mooberry Elementary FLL Explore Mentoring</li>
+            <li style="--rank: 2; --tilt: 3deg; order: 1">The Portland Montessori School Summer Camp</li>
+          </ul>
+        </div>
+        <div class="cloud-card reach">
+          <h3>Outreach events</h3>
+          <ul class="cloud" aria-label="Outreach events, most important first">
+            <li style="--rank: 1; --tilt: -2deg; order: 4">Toronto, CA</li>
+            <li style="--rank: 2; --tilt: -3deg; order: 3">FTC 12808 Co-Outreach</li>
+            <li style="--rank: 3; --tilt: -7deg; order: 5">Equestrian Show</li>
+            <li style="--rank: 4; --tilt: 2deg; order: 2">Fulcrum Tech</li>
+            <li style="--rank: 5; --tilt: 1deg; order: 6">Multnomah Central Library</li>
+            <li style="--rank: 6; --tilt: -6deg; order: 7">Bethany Summer Concert</li>
+            <li style="--rank: 7; --tilt: 5deg; order: 1">Bethany Library</li>
+            <li style="--rank: 8; --tilt: -8deg; order: 0">Diwali Bazaar</li>
+            <li style="--rank: 9; --tilt: -4deg; order: 8">Nehalem Bay State Park</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section class="info" aria-labelledby="photos-title">
@@ -1285,6 +1331,18 @@
         swoosh.classList.remove("go", "fade");
       }, 400);
     });
+
+    // Start the word cloud animation when it scrolls into view
+    const clouds = document.querySelector(".cloud-cards");
+    if (clouds && "IntersectionObserver" in window) {
+      clouds.classList.add("waiting");
+      const watcher = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        clouds.classList.replace("waiting", "go");
+        watcher.disconnect();
+      }, { threshold: .4 });
+      watcher.observe(clouds);
+    }
 
     // Tabs show one group of projects. Typing in the search box looks through every group.
     const tabBar = document.querySelector("#tabs");
