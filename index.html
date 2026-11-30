@@ -22,7 +22,7 @@
 
     * { box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
 
     body {
       margin: 0;
@@ -214,6 +214,14 @@
     .search::placeholder { color: #777d71; }
     .search:focus { border-color: rgba(211, 243, 107, .62); background: rgba(255, 255, 255, .045); }
 
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tabs[hidden] { display: none; }
+    .tab { padding: 10px 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 650; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+    .tab:hover { border-color: var(--lime); color: var(--ink); }
+    .tab[aria-selected="true"] { border-color: var(--lime); background: var(--lime); color: var(--page); }
+    .tab:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+    .project-card[hidden] { display: none; }
+
     .project-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -241,6 +249,9 @@
     .project-card:nth-child(4) { animation-delay: .4s; }
     .project-card:nth-child(5) { animation-delay: .5s; }
     .project-card:nth-child(6) { animation-delay: .6s; }
+    .project-card:nth-child(7) { animation-delay: .7s; }
+    .art-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .art-photo::before, .art-photo::after { display: none; }
 
     .project-card:hover {
       transform: translateY(-4px);
@@ -456,6 +467,90 @@
 
     .empty-state.visible { display: block; }
 
+    .info { margin-bottom: 56px; }
+    .info > h2 { margin: 0; padding: 20px 0 16px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 650; letter-spacing: .02em; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+    .info-card { padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(180deg, #1c2018, var(--panel)); }
+    .info-card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 650; letter-spacing: -.02em; }
+    .info-card p, .info-card ul { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+    .info-card ul { padding-left: 18px; }
+    .info-face { display: grid; width: 72px; height: 72px; margin-bottom: 14px; place-items: center; border: 1px solid rgba(211, 243, 107, .4); border-radius: 50%; background: rgba(211, 243, 107, .08); color: var(--lime); font-size: 22px; font-weight: 700; object-fit: cover; }
+    .info-card .info-sub { margin-bottom: 10px; color: var(--lime); font-size: 12px; }
+
+    .info figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+    .info figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .info figcaption { padding: 12px 16px; color: var(--muted); font-size: 12.5px; }
+
+    /* Without JavaScript the gallery is a normal grid in the page */
+    .gallery[open]:not(:modal) { position: static; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; }
+    .gallery:not(:modal) .gallery-head { display: none; }
+    .gallery:modal { width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0; padding: 0 max(16px, calc((100% - 1120px) / 2)) 40px; overflow: hidden auto; overscroll-behavior: contain; border: 0; background: rgba(16, 18, 14, .96); color: var(--ink); animation: fade .35s ease both; }
+    .gallery::backdrop { background: transparent; }
+    .gallery-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; background: var(--page); }
+    .gallery-head h2 { margin: 0; font-size: 18px; }
+    .gallery-btn { padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+    @keyframes fade { from { background-color: rgba(16, 18, 14, 0); } }
+    body:has(.gallery:modal) { overflow: hidden; }
+
+    .pile { position: relative; display: block; overflow: hidden; width: 100%; height: min(80vh, 640px); padding: 0; border: 0; border-radius: 14px; background: var(--panel); color: inherit; font: inherit; cursor: pointer; }
+    .pile[hidden] { display: none; }
+    .pile img { position: absolute; width: 23%; aspect-ratio: 4 / 3; border: 5px solid #f7f8f4; border-bottom-width: 18px; object-fit: cover; box-shadow: 0 8px 22px rgba(0, 0, 0, .5); transform: translate(-50%, -50%) rotate(var(--r)); transition: transform .3s ease; }
+    .pile:hover img, .pile:focus-visible img { transform: translate(-50%, -50%) rotate(calc(var(--r) * 1.5)); }
+    .pile:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+    .pile-hint { position: absolute; top: 50%; left: 50%; z-index: 1; width: max-content; max-width: 90%; padding: 12px 22px; border-radius: 999px; background: var(--lime); color: var(--page); font-size: 14px; font-weight: 700; box-shadow: 0 6px 24px rgba(0, 0, 0, .6); transform: translate(-50%, -50%); }
+    @media (max-width: 520px) { .pile { height: 340px; } .pile img { width: 28%; height: 27%; border-width: 3px; border-bottom-width: 10px; } }
+
+    .gallery-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    .gallery figure { cursor: zoom-in; }
+    .viewer { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 64px 16px 20px; overflow: hidden; background: var(--page); }
+    .viewer[hidden] { display: none; }
+    .viewer-back { position: absolute; top: 16px; left: 16px; }
+    .gallery .viewer-card { max-width: 100%; border: 10px solid #f7f8f4; border-radius: 4px; background: #f7f8f4; box-shadow: 0 20px 60px rgba(0, 0, 0, .6); cursor: pointer; }
+    .gallery .viewer-card img { width: auto; max-width: min(960px, calc(100vw - 52px)); max-height: calc(100vh - 230px); aspect-ratio: auto; }
+    .gallery .viewer-card figcaption { padding: 10px 4px 0; color: var(--page); font-size: 14px; font-weight: 600; text-align: center; }
+    .viewer-nav { display: flex; gap: 12px; }
+    .gallery .viewer-ghost { position: absolute; margin: 0; pointer-events: none; }
+    .gallery .info-grid figure { will-change: transform; }
+    .flutter-btn { margin-bottom: 14px; }
+    .flutter-btn[hidden], .sound-btn[hidden] { display: none; }
+    .pile-hint { transition: opacity .3s ease; }
+    .pile.peeking .pile-hint { opacity: 0; }
+    .peek { position: absolute; z-index: 90; transform-style: preserve-3d; pointer-events: none; }
+    .peek-strip { position: absolute; top: 0; left: 0; height: 100%; transform-style: preserve-3d; }
+    .peek-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; }
+    .peek-back { background: #f7f8f4; transform: rotateY(180deg); }
+    .peek-shade { position: absolute; inset: 0; background: #10120e; opacity: 0; will-change: opacity; }
+    .peek-card { position: absolute; top: 0; height: 100%; max-width: none; border: solid #f7f8f4; object-fit: cover; }
+
+    .share {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 56px;
+      padding: 28px;
+      border: 1px solid rgba(211, 243, 107, .28);
+      border-radius: 14px;
+      background: linear-gradient(180deg, #1c2018, var(--panel));
+    }
+
+    .share-qr { display: block; width: 180px; height: 180px; flex: 0 0 auto; border-radius: 10px; }
+    .share h2 { margin: 0 0 8px; font-size: 23px; font-weight: 650; letter-spacing: -.03em; line-height: 1.3; }
+    .share p { margin: 0 0 18px; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+    .share-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .share-links a {
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color .2s, color .2s;
+    }
+
+    .share-links a:hover { border-color: var(--lime); color: var(--lime); }
+    .share-links a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+
     footer {
       display: flex;
       align-items: center;
@@ -491,9 +586,41 @@
       .projects-head { align-items: flex-start; flex-direction: column; gap: 14px; }
       .search-wrap { width: 100%; }
       .project-grid { grid-template-columns: 1fr; gap: 12px; padding-bottom: 52px; }
+      .share { flex-direction: column; gap: 20px; padding: 22px; text-align: center; }
+      .share-links { justify-content: center; }
       .project-card { min-height: 350px; }
       .card-art { height: 160px; }
       footer { gap: 14px; font-size: 10px; }
+    }
+
+    /* Big project boxes: each tab fills the width of the screen */
+    .project-grid[data-view] { position: relative; left: 50%; width: calc(100vw - 64px); translate: -50% 0; }
+    .project-grid[data-view="pyinsect"] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 320px; }
+    .project-grid[data-view="grip"] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 420px; }
+    .project-grid[data-view="angkor"] { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 440px; }
+    .project-grid[data-view] .project-card { min-height: 0; }
+    .project-grid[data-view] .card-art { flex: 1 1 0; height: auto; min-height: 0; }
+    .project-grid[data-view] .card-content { flex: 0 0 auto; padding: 14px 20px; }
+    .project-grid[data-view] .card-content h3 { margin-bottom: 4px; font-size: clamp(20px, 1.8vw, 26px); }
+    .project-grid[data-view] .card-content p { font-size: 13.5px; }
+    .project-grid[data-view] .card-meta { margin-bottom: 6px; }
+    .project-grid[data-view] .card-action { padding-top: 8px; }
+    /* Pictures grow with their boxes */
+    .project-grid[data-view] .art-arm img, .project-grid[data-view] .art-photo img { position: absolute; inset: 0; }
+    .project-grid[data-view="pyinsect"] .insect-logo { width: 96px; height: 96px; }
+    .project-grid[data-view="pyinsect"] .hardware-svg { width: 120px; height: 100px; }
+    .project-grid[data-view="grip"] .hardware-svg { width: min(340px, 70%); height: 70%; }
+    .project-grid[data-view="angkor"] .temple-svg { width: min(900px, 80%); height: 80%; }
+    .project-grid[data-view="grip"] .card-art::before, .project-grid[data-view="angkor"] .card-art::before { width: 420px; height: 420px; }
+    .project-grid[data-view="grip"] .card-art::after, .project-grid[data-view="angkor"] .card-art::after { width: 300px; height: 300px; }
+    .project-grid[data-view] .art-arm::after { width: auto; height: auto; }
+
+    @media (max-width: 760px) {
+      .project-grid[data-view] { width: calc(100vw - 32px); grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(310px, auto); }
+      .project-grid[data-view="angkor"], .project-grid[data-view="grip"] { grid-auto-rows: 360px; }
+      .project-grid[data-view] .card-art { flex-basis: 130px; }
+      .project-grid[data-view="grip"] .hardware-svg { height: 130px; }
+      .project-grid[data-view="angkor"] .temple-svg { height: 60%; }
     }
 
     .swoosh {
@@ -562,7 +689,7 @@
       <div class="projects-head">
         <div class="section-label">
           <h2 id="projects-title">Explore projects</h2>
-          <span class="project-count" id="project-count">06 projects</span>
+          <span class="project-count" id="project-count">07 projects</span>
         </div>
         <label class="search-wrap">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"></circle><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
@@ -570,20 +697,26 @@
         </label>
       </div>
 
-      <div class="project-grid" id="project-grid">
-        <a class="project-card" href="https://edafawd.github.io/pyinsect/" target="_blank" rel="noopener noreferrer" aria-label="Open PyInsect in a new tab">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Project groups" hidden>
+        <button type="button" class="tab" role="tab" id="tab-pyinsect" data-group="pyinsect" aria-controls="project-grid">PyInsect</button>
+        <button type="button" class="tab" role="tab" id="tab-grip" data-group="grip" aria-controls="project-grid">GRiP</button>
+        <button type="button" class="tab" role="tab" id="tab-angkor" data-group="angkor" aria-controls="project-grid">Angkor Wat</button>
+      </div>
+
+      <div class="project-grid" id="project-grid" role="tabpanel">
+        <a class="project-card" data-group="pyinsect" href="https://edafawd.github.io/pyinsect/" target="_blank" rel="noopener noreferrer" aria-label="Open PyInsect in a new tab">
           <div class="card-art art-insect" aria-hidden="true">
             <img class="insect-logo" src="assets/pyinsect-logo.svg" alt="">
           </div>
           <div class="card-content">
-            <div class="card-meta"><span class="card-index">01 / 06</span><span>AI &amp; nature</span></div>
+            <div class="card-meta"><span class="card-index">01 / 04</span><span>AI &amp; nature</span></div>
             <h3>PyInsect</h3>
             <p>An AI project exploring the world of insects.</p>
             <div class="card-action"><span>Launch project</span><span class="arrow" aria-hidden="true">↗</span></div>
           </div>
         </a>
 
-        <a class="project-card" href="https://chauhanmishika0602-pixel.github.io/pyinsect/datacollector/" target="_blank" rel="noopener noreferrer" aria-label="Open PyInsect Data Collector web app in a new tab">
+        <a class="project-card" data-group="pyinsect" href="https://chauhanmishika0602-pixel.github.io/pyinsect/datacollector/" target="_blank" rel="noopener noreferrer" aria-label="Open PyInsect Data Collector web app in a new tab">
           <div class="card-art art-hardware" aria-hidden="true">
             <svg class="hardware-svg" viewBox="0 0 120 100" fill="none" stroke-linecap="round" stroke-linejoin="round">
               <defs>
@@ -601,14 +734,14 @@
             </svg>
           </div>
           <div class="card-content">
-            <div class="card-meta"><span class="card-index">02 / 06</span><span>Hardware</span></div>
+            <div class="card-meta"><span class="card-index">02 / 04</span><span>Hardware</span></div>
             <h3>PyInsect Data Collector</h3>
             <p>A web app that builds photo datasets of insects with a turntable.</p>
             <div class="card-action"><span>Open web app</span><span class="arrow" aria-hidden="true">↗</span></div>
           </div>
         </a>
 
-        <a class="project-card" href="https://aarivakumar.github.io/pyinsect/benchmark/" target="_blank" rel="noopener noreferrer" aria-label="Open PyInsect Benchmark in a new tab">
+        <a class="project-card" data-group="pyinsect" href="https://aarivakumar.github.io/pyinsect/benchmark/" target="_blank" rel="noopener noreferrer" aria-label="Open PyInsect Benchmark in a new tab">
           <div class="card-art art-insect" aria-hidden="true">
             <svg class="hardware-svg" viewBox="0 0 120 100" fill="none" stroke="#d3f36b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
               <path d="M14 12v76h94"/>
@@ -618,25 +751,25 @@
             </svg>
           </div>
           <div class="card-content">
-            <div class="card-meta"><span class="card-index">03 / 06</span><span>AI testing</span></div>
+            <div class="card-meta"><span class="card-index">03 / 04</span><span>AI testing</span></div>
             <h3>PyInsect Benchmark</h3>
             <p>See how PyInsect compares with other AI at identifying insects.</p>
             <div class="card-action"><span>Open web app</span><span class="arrow" aria-hidden="true">↗</span></div>
           </div>
         </a>
 
-        <a class="project-card" href="https://aarivakumar.github.io/grip-ai/arm/" target="_blank" rel="noopener noreferrer" aria-label="Open Grip AI Arm in a new tab">
+        <a class="project-card" data-group="grip" href="https://aarivakumar.github.io/grip-ai/arm/" target="_blank" rel="noopener noreferrer" aria-label="Open Grip AI Arm in a new tab">
           <div class="card-art art-arm" aria-hidden="true">
             <img src="assets/grip-ai-arm-team.png" alt="">
           </div>
           <div class="card-content">
-            <div class="card-meta"><span class="card-index">04 / 06</span><span>Robotics</span></div>
+            <div class="card-meta"><span class="card-index">01 / 02</span><span>Robotics</span></div>
             <h3>Grip AI Arm</h3>
             <p>An AI and robotics project built by our team.</p>
             <div class="card-action"><span>Launch project</span><span class="arrow" aria-hidden="true">↗</span></div>
           </div>
         </a>
-        <a class="project-card" href="https://aarivakumar.github.io/angkor-wat/" target="_blank" rel="noopener noreferrer" aria-label="Open Journey to Angkor Wat in a new tab">
+        <a class="project-card" data-group="angkor" href="https://aarivakumar.github.io/angkor-wat/" target="_blank" rel="noopener noreferrer" aria-label="Open Journey to Angkor Wat in a new tab">
           <div class="card-art art-temple" aria-hidden="true">
             <svg class="temple-svg" viewBox="0 0 140 96" fill="none" stroke="#ffb98a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="70" cy="30" r="11" fill="rgba(255,154,97,.25)" stroke="none"/>
@@ -649,13 +782,13 @@
             </svg>
           </div>
           <div class="card-content">
-            <div class="card-meta"><span class="card-index">05 / 06</span><span>History</span></div>
+            <div class="card-meta"><span class="card-index">01 / 01</span><span>History</span></div>
             <h3>Journey to Angkor Wat</h3>
             <p>An interactive journey to the famous temple of Angkor Wat.</p>
             <div class="card-action"><span>Launch project</span><span class="arrow" aria-hidden="true">↗</span></div>
           </div>
         </a>
-        <a class="project-card" href="https://daharwalprisha-star.github.io/grip-ai/" target="_blank" rel="noopener noreferrer" aria-label="Open GRiP AI outreach website in a new tab">
+        <a class="project-card" data-group="grip" href="https://daharwalprisha-star.github.io/grip-ai/" target="_blank" rel="noopener noreferrer" aria-label="Open GRiP AI outreach website in a new tab">
           <div class="card-art art-outreach" aria-hidden="true">
             <svg class="hardware-svg" viewBox="0 0 120 100" fill="none" stroke="#5ee6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
               <path d="M60 24V12"/>
@@ -667,13 +800,141 @@
             </svg>
           </div>
           <div class="card-content">
-            <div class="card-meta"><span class="card-index">06 / 06</span><span>Outreach</span></div>
+            <div class="card-meta"><span class="card-index">02 / 02</span><span>Outreach</span></div>
             <h3>GRiP AI</h3>
             <p>Girls in Robotics and Physical AI: our team's outreach website.</p>
             <div class="card-action"><span>Visit website</span><span class="arrow" aria-hidden="true">↗</span></div>
           </div>
         </a>
+        <a class="project-card" data-group="pyinsect" href="https://claude.ai/artifact/EtTniG9HZoHu69Wb6QfpZt" target="_blank" rel="noopener noreferrer" aria-label="Open Ash Tree Killers: EAB in a new tab">
+          <div class="card-art art-photo" aria-hidden="true">
+            <img src="assets/photos/eab-on-bark.jpg" alt="">
+          </div>
+          <div class="card-content">
+            <div class="card-meta"><span class="card-index">04 / 04</span><span>EAB facts</span></div>
+            <h3>Ash Tree Killers: EAB</h3>
+            <p>Learn about the emerald ash borer and the damage signs to look for. Photo: USDA APHIS.</p>
+            <div class="card-action"><span>Read the page</span><span class="arrow" aria-hidden="true">↗</span></div>
+          </div>
+        </a>
         <p class="empty-state" id="empty-state">No projects match that search. Try another name.</p>
+      </div>
+    </section>
+    <section class="info" aria-labelledby="experts-title">
+      <h2 id="experts-title">Experts who helped us</h2>
+      <ul class="info-grid">
+        <li class="info-card">
+          <img class="info-face" src="assets/experts/lisa.jpg" alt="Lisa Renee Wilson">
+          <h3>Lisa Renee Wilson</h3>
+          <p class="info-sub">Hillsboro Urban Forestry, Public Works</p>
+          <p>Gave us a real emerald ash borer specimen and told us early detection is the best way to help ash trees.</p>
+        </li>
+        <li class="info-card">
+          <img class="info-face" src="assets/experts/josh.jpg" alt="Josh Vlach">
+          <h3>Josh Vlach</h3>
+          <p class="info-sub">Oregon Department of Agriculture</p>
+          <p>Gave us a tour, explained the problem of false reports, and gave us the idea of teaching people about EAB.</p>
+        </li>
+        <li class="info-card">
+          <img class="info-face" src="assets/experts/lewis.jpg" alt="Lewis Ferguson">
+          <h3>Lewis Ferguson</h3>
+          <p class="info-sub">Jackson Bottom Wetlands</p>
+          <p>Walked us through the wetlands and showed us an infested ash tree, D-shaped holes and a purple trap.</p>
+        </li>
+        <li class="info-card">
+          <img class="info-face" src="assets/experts/jacob.jpg" alt="Jacob Rose">
+          <h3>Jacob Rose</h3>
+          <p class="info-sub">Portland State University</p>
+          <p>Talked with us about data privacy and how people report to the Oregon Invasives Hotline.</p>
+        </li>
+        <li class="info-card">
+          <img class="info-face" src="assets/experts/matt.jpg" alt="Matt Mills">
+          <h3>Matt Mills</h3>
+          <p class="info-sub">Oregon Department of Forestry</p>
+          <p>Is advising us on our reporting steps and how we find EAB.</p>
+        </li>
+        <li class="info-card">
+          <img class="info-face" src="assets/experts/vivek.jpg" alt="Vivek Ramadoss">
+          <h3>Vivek Ramadoss</h3>
+          <p class="info-sub">Fulcrum Technologies</p>
+          <p>We presented our work and got feedback. He also gave us a tour of Fulcrum Technologies and ideas for using physical AI.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="info" aria-labelledby="places-title">
+      <h2 id="places-title">Places we went</h2>
+      <ul class="info-grid">
+        <li class="info-card">
+          <h3>Expert visits</h3>
+          <ul><li>Hillsboro Public Works office</li><li>Oregon Department of Agriculture</li><li>Jackson Bottom Wetlands</li><li>Portland State University</li><li>Nehalem Bay State Park</li><li>Fulcrum Technologies</li></ul>
+        </li>
+        <li class="info-card">
+          <h3>Outreach events</h3>
+          <ul><li>Bethany Village Summer Concert (July)</li><li>Central Library (August)</li><li>Bethany Library Annex (August)</li><li>Top Spec Equine</li></ul>
+        </li>
+        <li class="info-card">
+          <h3>Teaching and mentoring</h3>
+          <ul><li>Mooberry Elementary, Hillsboro: mentored an FLL Explore team</li><li>TPMS Summer Camp Voyage: teaching assistants</li></ul>
+        </li>
+      </ul>
+    </section>
+
+    <section class="info" aria-labelledby="photos-title">
+      <h2 id="photos-title">Our robotics photos</h2>
+      <button type="button" class="gallery-btn flutter-btn" id="flutter-btn" hidden>▶ Make a photo flutter</button>
+      <button type="button" class="gallery-btn flutter-btn sound-btn" hidden>🔊 Sound on</button>
+      <button type="button" class="pile" id="pile" hidden aria-haspopup="dialog" aria-controls="gallery">
+        <span class="pile-hint">Click the pile to see our photos</span>
+      </button>
+      <dialog class="gallery" id="gallery" aria-label="Our robotics photos" open>
+        <div class="gallery-head">
+          <h2>Our robotics photos</h2>
+          <div class="gallery-actions">
+            <button type="button" class="gallery-btn sound-btn" hidden>🔊 Sound on</button>
+            <button type="button" class="gallery-btn" id="gallery-play">▶ Click through</button>
+            <button type="button" class="gallery-btn" id="gallery-close">Close ✕</button>
+          </div>
+        </div>
+      <ul class="info-grid">
+        <li><figure><img src="assets/photos/lab-tour-1.jpg" alt="Kids on a lab tour listening to a scientist beside shelves of jars" loading="lazy"><figcaption>A lab tour</figcaption></figure></li>
+        <li><figure><img src="assets/photos/lab-tour-2.jpg" alt="Kids looking into a lit lab fridge while a scientist holds up a small cup" loading="lazy"><figcaption>Looking inside the lab</figcaption></figure></li>
+        <li><figure><img src="assets/photos/meeting-table.jpg" alt="Kids standing around a table, talking with an adult who is working on a laptop" loading="lazy"><figcaption>Meeting with a grown-up helper</figcaption></figure></li>
+        <li><figure><img src="assets/photos/arm-presentation.jpg" alt="Kids presenting a robot arm to adults in a meeting room" loading="lazy"><figcaption>Showing our robot arm</figcaption></figure></li>
+        <li><figure><img src="assets/photos/outdoor-booth.jpg" alt="Kids talking at an outdoor booth with project posters under a tent" loading="lazy"><figcaption>Our outdoor booth</figcaption></figure></li>
+        <li><figure><img src="assets/photos/team-presenting-2.jpg" alt="Team members lined up at the front of a room, facing a seated audience" loading="lazy"><figcaption>Presenting to an audience</figcaption></figure></li>
+        <li><figure><img src="assets/photos/mentor-and-robot.jpg" alt="A mentor and a boy looking at a small LEGO robot on a game mat" loading="lazy"><figcaption>Working on the robot</figcaption></figure></li>
+        <li><figure><img src="assets/photos/game-table-1.jpg" alt="Two girls and a boy working with a small robot on a colorful game table" loading="lazy"><figcaption>Testing a robot at the game table</figcaption></figure></li>
+        <li><figure><img src="assets/photos/game-table-2.jpg" alt="Two girls at a game table with a small robot, while adults watch" loading="lazy"><figcaption>Running our robot</figcaption></figure></li>
+        <li><figure><img src="assets/photos/team-presenting-1.jpg" alt="Team members standing at the front of a room, presenting to a seated audience" loading="lazy"><figcaption>Sharing our work</figcaption></figure></li>
+        <li><figure><img src="assets/photos/sculpture.jpg" alt="A group of kids and an adult smiling in front of a big rusty metal sculpture" loading="lazy"><figcaption>Out on a visit</figcaption></figure></li>
+        <li><figure><img src="assets/photos/fll-explore-showcase.jpg" alt="People visiting a booth with project posters under a tent" loading="lazy"><figcaption>Sharing at an outdoor showcase</figcaption></figure></li>
+        <li><figure><img src="assets/photos/fll-judging.jpg" alt="Kids explaining their project to judges holding clipboards" loading="lazy"><figcaption>Talking with judges</figcaption></figure></li>
+        <li><figure><img src="assets/photos/fll-trophy.jpg" alt="Six kids wearing medals in front of a FIRST backdrop" loading="lazy"><figcaption>Celebrating with medals</figcaption></figure></li>
+        <li><figure><img src="assets/photos/coding-reachy-mini.jpg" alt="Three kids smiling at a table with a laptop and a small robot" loading="lazy"><figcaption>Coding a small robot</figcaption></figure></li>
+        <li><figure><img src="assets/photos/laser-tag.jpg" alt="A group of kids smiling in front of a laser tag door" loading="lazy"><figcaption>Team fun: laser tag</figcaption></figure></li>
+      </ul>
+        <div class="viewer" id="viewer" hidden>
+          <button type="button" class="gallery-btn viewer-back" id="viewer-back">▦ All photos</button>
+          <figure class="viewer-card" id="viewer-card"><img id="viewer-img" alt=""><figcaption id="viewer-cap" aria-live="polite"></figcaption></figure>
+          <div class="viewer-nav">
+            <button type="button" class="gallery-btn" id="viewer-prev">← Back</button>
+            <button type="button" class="gallery-btn" id="viewer-next">Next →</button>
+          </div>
+        </div>
+      </dialog>
+    </section>
+
+    <section class="share" aria-labelledby="share-title">
+      <img class="share-qr" src="assets/share-qr.png" alt="QR code that opens this page">
+      <div>
+        <h2 id="share-title">Share our app with your friends and family and help us save the Oregon Ecology</h2>
+        <p>Scan the code to open this page.</p>
+        <div class="share-links">
+          <a href="https://edafawd.github.io/pyinsect/" target="_blank" rel="noopener noreferrer">PyInsect</a>
+          <a href="https://chauhanmishika0602-pixel.github.io/pyinsect/datacollector/" target="_blank" rel="noopener noreferrer">PyInsect Data Collector</a>
+          <a href="https://daharwalprisha-star.github.io/grip-ai/" target="_blank" rel="noopener noreferrer">GRiP AI</a>
+        </div>
       </div>
     </section>
   </main>
@@ -686,6 +947,316 @@
   <div class="swoosh" id="swoosh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
   <script>
+    // Photo gallery: a messy pile in the page; clicking it spreads the photos into a full-screen grid.
+    (() => {
+      const pile = document.querySelector("#pile");
+      const gallery = document.querySelector("#gallery");
+      if (!pile || !gallery.showModal) return;
+      const figures = [...gallery.querySelectorAll(".info-grid figure")];
+      // The pile is a crowded 6 x 4 spread, so photos repeat to cover almost all of it
+      const columns = 6, rows = 4;
+      const photos = Array.from({ length: columns * rows }, (_, i) => {
+        const img = document.createElement("img");
+        img.src = figures[i % figures.length].querySelector("img").getAttribute("src");
+        img.alt = "";
+        // Nudge and tilt each one by a different amount so it looks messy
+        img.style.left = ((i % columns + .5) / columns * 100 + (i * 7 % 5 - 2) * 1.2) + "%";
+        img.style.top = ((Math.floor(i / columns) + .5) / rows * 100 + (i * 11 % 7 - 3) * 1.1) + "%";
+        img.style.setProperty("--r", (i * 13 % 25 - 12) + "deg");
+        img.style.zIndex = "0";
+        pile.append(img);
+        return img;
+      });
+      gallery.close();
+      pile.hidden = false;
+      figures.forEach((figure) => {
+        const img = figure.querySelector("img");
+        img.loading = "eager";
+        img.decode().catch(() => {});
+      });
+
+      // Paper sounds: soft "shhh" noise whose pitch and loudness rise and fall with the movement
+      const sound = (() => {
+        let audio, hiss, on = true;
+        const playing = new Set();
+        try { on = localStorage.getItem("photo-sound") !== "off"; } catch {}
+        const stop = () => { playing.forEach((source) => { try { source.stop(); } catch {} }); playing.clear(); };
+        // wait and length are in seconds; the pitch slides from -> to; loud is 0 to 1
+        const swish = (wait, length, from, to, loud) => {
+          const Audio = window.AudioContext || window.webkitAudioContext;
+          if (!on || !Audio) return;
+          audio ||= new Audio();
+          audio.resume();
+          if (!hiss) {
+            hiss = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate);
+            const samples = hiss.getChannelData(0);
+            for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+          }
+          const start = audio.currentTime + wait;
+          const source = audio.createBufferSource(), tone = audio.createBiquadFilter(), volume = audio.createGain();
+          source.buffer = hiss;
+          source.loop = true;
+          tone.type = "lowpass";   // takes away the sharp, hissy part
+          tone.Q.value = .3;
+          tone.frequency.setValueAtTime(from * .4, start);   // lower = calmer
+          tone.frequency.exponentialRampToValueAtTime(to * .4, start + length);
+          volume.gain.setValueAtTime(0, audio.currentTime);
+          volume.gain.setValueAtTime(0, start);
+          volume.gain.linearRampToValueAtTime(loud * .35, start + length * .5);   // .35 = how loud overall
+          volume.gain.linearRampToValueAtTime(0, start + length);
+          source.connect(tone).connect(volume).connect(audio.destination);
+          source.onended = () => playing.delete(source);
+          playing.add(source);
+          source.start(start);
+          source.stop(start + length);
+        };
+        const buttons = [...document.querySelectorAll(".sound-btn")];
+        const label = () => buttons.forEach((button) => { button.textContent = on ? "🔊 Sound on" : "🔇 Sound off"; button.hidden = false; });
+        buttons.forEach((button) => button.addEventListener("click", () => {
+          on = !on;
+          if (on) swish(0, .4, 700, 1600, .3); else stop();
+          try { localStorage.setItem("photo-sound", on ? "on" : "off"); } catch {}
+          label();
+        }));
+        label();
+        // A few slow, soft paper breaths, for when lots of photos move together
+        const shuffle = () => { stop(); for (let i = 0; i < 3; i++) swish(i * .22, .75, 1500 - i * 150, 700, .22); };
+        return { swish, stop, shuffle };
+      })();
+
+      // The flutter button makes one random photo float up to fill the screen, then drift home
+      let stopPeek = () => {};
+      const peek = () => {
+        stopPeek();
+        if (gallery.open) return;
+        const onScreen = photos.filter((img) => {
+          const b = img.getBoundingClientRect();
+          return b.top >= 0 && b.bottom <= innerHeight;
+        });
+        const img = onScreen[Math.floor(Math.random() * onScreen.length)];
+        if (!img) return;
+        const spot = img.getBoundingClientRect();
+        const midX = spot.left + spot.width / 2, midY = spot.top + spot.height / 2;
+        const width = img.offsetWidth, height = img.offsetHeight, tilt = parseFloat(img.style.getPropertyValue("--r"));
+        const view = document.documentElement;
+        const dx = view.clientWidth / 2 - midX, dy = view.clientHeight / 2 - midY;
+        const full = Math.min(view.clientWidth * .84 / width, view.clientHeight * .84 / height);
+        const bigW = width * full, bigH = height * full;
+        const edge = parseFloat(getComputedStyle(img).borderTopWidth) * full, foot = parseFloat(getComputedStyle(img).borderBottomWidth) * full;
+
+        // The "paper" is the photo cut into thin upright strips, so it can bend. Front = photo, back = white.
+        const count = 24, strip = bigW / count;
+        const flyer = document.createElement("div");
+        flyer.className = "peek";
+        flyer.setAttribute("aria-hidden", "true");
+        Object.assign(flyer.style, { left: midX + scrollX - bigW / 2 + "px", top: midY + scrollY - bigH / 2 + "px", width: bigW + "px", height: bigH + "px" });
+        const strips = Array.from({ length: count }, (_, i) => {
+          const part = document.createElement("div"), front = document.createElement("div"), back = document.createElement("div");
+          part.className = "peek-strip";
+          part.style.width = strip + 1 + "px";   // 1px overlap hides the joins
+          front.className = "peek-face";
+          back.className = "peek-face peek-back";
+          const card = img.cloneNode();
+          card.removeAttribute("style");
+          card.className = "peek-card";
+          Object.assign(card.style, { left: -i * strip + "px", width: bigW + "px", borderWidth: edge + "px", borderBottomWidth: foot + "px" });
+          front.append(card);
+          // A see-through dark layer on each side, for shading (cheaper to change than a filter)
+          const shades = [front, back].map((face) => face.appendChild(Object.assign(document.createElement("div"), { className: "peek-shade" })));
+          part.append(front, back);
+          flyer.append(part);
+          return { part, shades };
+        });
+        document.body.append(flyer);
+        img.style.visibility = "hidden";
+        pile.classList.add("peeking");   // hides the button so the photo is fully seen
+
+        const ease = (p) => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;   // slow, faster, slow
+        const mix = (from, to, p) => from + (to - from) * p;
+        const sway = view.clientWidth * .16;
+        // Where the paper is at time t (0 to 1): lift up, rest, then float home
+        const draw = (t) => {
+          let x, y, size, bend, ripple, turn = 0, lean = 0, spin;
+          if (t < .22) {                       // lifting up to fill the screen
+            const p = ease(t / .22), arc = Math.sin(Math.PI * p);
+            x = dx * p; y = dy * p; size = mix(1, full, p);
+            bend = 75 * arc; ripple = 0; spin = tilt * (1 - p);
+          } else if (t < .36) {                // resting, with a tiny breath
+            x = dx; y = dy; size = full; spin = 0;
+            bend = 10 * Math.sin(Math.PI * (t - .22) / .14); ripple = 0;
+          } else {                             // floating back down
+            const u = (t - .36) / .64, p = ease(u), soft = Math.sin(Math.PI * u);
+            x = dx * (1 - p) + sway * Math.sin(u * Math.PI * 3) * (1 - u);
+            y = dy * (1 - p) - 30 * soft;
+            size = mix(full, 1, ease(Math.min(1, u * 1.15)));
+            turn = 360 * p;                    // one slow turn over, showing the white side
+            bend = 130 * Math.sin(u * Math.PI * 3) * soft;
+            ripple = 22 * soft;
+            lean = 16 * soft;
+            spin = 11 * Math.sin(u * Math.PI * 3) * (1 - u) + tilt * p;
+          }
+          const k = size / full;
+          flyer.style.transform = `translate(${x}px, ${y}px) perspective(1400px) rotateX(${lean}deg) rotateY(${turn}deg) rotate(${spin}deg) scale3d(${k}, ${k}, ${k})`;
+          // Curve the strips: each one starts where the one before it ended
+          let px = 0, pz = 0;
+          const places = strips.map((_, i) => {
+            const across = (i + .5) / count;
+            const angle = bend * (across - .5) + ripple * Math.sin(across * Math.PI * 2 - t * 22);
+            const r = angle * Math.PI / 180, stepX = strip * Math.cos(r), stepZ = -strip * Math.sin(r);
+            const place = { x: px + stepX / 2, z: pz + stepZ / 2, angle };
+            px += stepX; pz += stepZ;
+            return place;
+          });
+          const middle = places.reduce((sum, p) => sum + p.z, 0) / count;
+          places.forEach((place, i) => {
+            const { part, shades } = strips[i];
+            part.style.transform = `translate3d(${bigW / 2 - px / 2 + place.x - (strip + 1) / 2}px, 0, ${place.z - middle}px) rotateY(${place.angle}deg)`;
+            // Parts turned away from you are a bit darker, which shows the bend
+            const dark = (.32 * Math.abs(Math.sin((place.angle + turn) * Math.PI / 180))).toFixed(3);
+            shades.forEach((shade) => { shade.style.opacity = dark; });
+          });
+        };
+
+        const length = 7500;
+        let frame = 0, start = 0;
+        const tick = (now) => {
+          start ||= now;
+          const t = Math.min(1, (now - start) / length);
+          draw(t);
+          if (t < 1) frame = requestAnimationFrame(tick); else stopPeek();
+        };
+        stopPeek = () => {
+          sound.stop();
+          cancelAnimationFrame(frame);
+          flyer.remove();
+          img.style.visibility = "";
+          pile.classList.remove("peeking");
+          stopPeek = () => {};
+        };
+        draw(0);
+        frame = requestAnimationFrame(tick);
+        // Lifting up, then three slow sways on the way down
+        sound.swish(0, 1.6, 350, 1700, .35);
+        [0, 1, 2].forEach((i) => sound.swish(2.7 + i * 1.55, 1.5, 1200 - i * 150, 350, .3 - i * .06));
+      };
+      const flutterButton = document.querySelector("#flutter-btn");
+      flutterButton.hidden = false;
+      flutterButton.addEventListener("click", () => {
+        pile.scrollIntoView({ block: "center", behavior: "instant" });
+        peek();
+      });
+
+      pile.addEventListener("click", () => {
+        stopPeek();
+        // Where each photo sits in the pile (its middle), measured before the gallery covers it
+        const from = photos.map((img) => {
+          const b = img.getBoundingClientRect();
+          return { x: b.left + b.width / 2, y: b.top + b.height / 2, w: img.offsetWidth, r: img.style.getPropertyValue("--r") };
+        });
+        gallery.showModal();
+        gallery.scrollTop = 0;
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        sound.shuffle();
+        figures.forEach((figure, i) => {
+          const to = figure.getBoundingClientRect();
+          const dx = from[i].x - (to.left + to.width / 2);
+          const dy = from[i].y - (to.top + to.height / 2);
+          figure.animate(
+            [{ transform: `translate(${dx}px, ${dy}px) scale(${from[i].w / to.width}) rotate(${from[i].r})` }, { transform: "none" }],
+            { duration: 1000, delay: i * 30, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "backwards" }
+          );
+        });
+      });
+      // Click through: one big photo at a time
+      const $ = (id) => document.querySelector("#" + id);
+      const viewer = $("viewer"), card = $("viewer-card"), big = $("viewer-img"), cap = $("viewer-cap");
+      let current = 0;
+      const show = (i, direction) => {
+        current = (i + figures.length) % figures.length;
+        const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const timing = { duration: 600, easing: "cubic-bezier(.22, 1, .36, 1)" };
+        if (direction && !viewer.hidden && !calm) {
+          // A copy of the old photo stays on top just long enough to leave
+          viewer.querySelectorAll(".viewer-ghost").forEach((old) => old.remove());
+          const ghost = card.cloneNode(true);
+          ghost.removeAttribute("id");
+          ghost.querySelectorAll("[id]").forEach((part) => part.removeAttribute("id"));
+          ghost.classList.add("viewer-ghost");
+          ghost.setAttribute("aria-hidden", "true");
+          Object.assign(ghost.style, { left: card.offsetLeft + "px", top: card.offsetTop + "px", width: card.offsetWidth + "px" });
+          viewer.append(ghost);
+          ghost.animate([{ transform: "none", opacity: 1 }, { transform: `translateX(${direction * -40}vw) rotate(${direction * -6}deg)`, opacity: 0 }], { ...timing, fill: "forwards" })
+            .finished.then(() => ghost.remove(), () => ghost.remove());
+        }
+        const photo = figures[current].querySelector("img");
+        big.src = photo.getAttribute("src");
+        big.alt = photo.alt;
+        cap.textContent = `${figures[current].querySelector("figcaption").textContent} (${current + 1} of ${figures.length})`;
+        viewer.hidden = false;
+        if (calm) return;
+        sound.swish(0, .7, direction < 0 ? 1400 : 800, direction < 0 ? 700 : 1400, .25);
+        // direction: 1 = in from the right, -1 = from the left, 0 = pop up
+        const start = direction ? `translateX(${direction * 40}vw) rotate(${direction * 6}deg)` : "scale(.85) rotate(-3deg)";
+        card.animate([{ transform: start, opacity: 0 }, { transform: "none", opacity: 1 }], timing);
+      };
+      figures.forEach((figure, i) => {
+        figure.tabIndex = 0;
+        figure.setAttribute("role", "button");
+        figure.addEventListener("click", () => show(i, 0));
+        figure.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(i, 0); $("viewer-next").focus(); }
+        });
+      });
+      $("gallery-play").addEventListener("click", () => { show(0, 0); $("viewer-next").focus(); });
+      $("viewer-next").addEventListener("click", () => show(current + 1, 1));
+      $("viewer-prev").addEventListener("click", () => show(current - 1, -1));
+      card.addEventListener("click", () => show(current + 1, 1));
+      $("viewer-back").addEventListener("click", () => { viewer.hidden = true; });
+      gallery.addEventListener("keydown", (e) => {
+        if (viewer.hidden) return;
+        if (e.key === "ArrowRight") show(current + 1, 1);
+        if (e.key === "ArrowLeft") show(current - 1, -1);
+      });
+      // Closing: the photos fly back into the pile, then the gallery goes away
+      let closing = false;
+      const closeGallery = async () => {
+        if (closing) return;
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) { gallery.close(); return; }
+        closing = true;
+        sound.shuffle();
+        viewer.hidden = true;
+        const options = { duration: 850, easing: "cubic-bezier(.65, 0, .35, 1)", fill: "forwards" };
+        const flights = figures.map((figure, i) => {
+          const now = figure.getBoundingClientRect(), img = photos[i], home = img.getBoundingClientRect();
+          const dx = home.left + home.width / 2 - (now.left + now.width / 2);
+          const dy = home.top + home.height / 2 - (now.top + now.height / 2);
+          return figure.animate(
+            [{ transform: "none" }, { transform: `translate(${dx}px, ${dy}px) scale(${img.offsetWidth / now.width}) rotate(${img.style.getPropertyValue("--r")})` }],
+            { ...options, delay: (figures.length - 1 - i) * 20 }
+          );
+        });
+        // The dark background and the title bar fade away while the photos fly
+        const total = 850 + figures.length * 20;
+        flights.push(
+          gallery.animate([{ backgroundColor: "rgba(16, 18, 14, .96)" }, { backgroundColor: "rgba(16, 18, 14, 0)" }], { duration: total, fill: "forwards" }),
+          gallery.querySelector(".gallery-head").animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: "forwards" }),
+          ...[...gallery.querySelectorAll(".info-grid figcaption")].map((c) => c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: "forwards" }))
+        );
+        await Promise.allSettled(flights.map((flight) => flight.finished));
+        gallery.close();
+        flights.forEach((flight) => flight.cancel());   // so everything looks normal next time
+        closing = false;
+      };
+      // Esc goes back to all photos first, then closes
+      gallery.addEventListener("cancel", (e) => {
+        e.preventDefault();
+        if (!viewer.hidden) viewer.hidden = true;
+        else closeGallery();
+      });
+      gallery.addEventListener("close", () => { viewer.hidden = true; });
+      $("gallery-close").addEventListener("click", closeGallery);
+    })();
+
     const search = document.querySelector("#project-search");
     const cards = [...document.querySelectorAll(".project-card")];
     const count = document.querySelector("#project-count");
@@ -715,19 +1286,51 @@
       }, 400);
     });
 
-    search.addEventListener("input", () => {
+    // Tabs show one group of projects. Typing in the search box looks through every group.
+    const tabBar = document.querySelector("#tabs");
+    const tabs = [...tabBar.querySelectorAll(".tab")];
+    let group = "pyinsect";
+
+    const showProjects = () => {
       const query = search.value.trim().toLowerCase();
       let visible = 0;
 
       cards.forEach((card) => {
-        const matches = card.textContent.toLowerCase().includes(query);
+        const matches = query ? card.textContent.toLowerCase().includes(query) : card.dataset.group === group;
         card.hidden = !matches;
         if (matches) visible += 1;
       });
 
+      tabs.forEach((tab) => {
+        const chosen = !query && tab.dataset.group === group;
+        tab.setAttribute("aria-selected", String(chosen));
+        tab.tabIndex = tab.dataset.group === group ? 0 : -1;
+      });
+      const grid = document.querySelector("#project-grid");
+      grid.setAttribute("aria-labelledby", "tab-" + group);
+      grid.dataset.view = query ? "search" : group;   // each tab has its own big layout (see the styles)
       count.textContent = `${String(visible).padStart(2, "0")} ${visible === 1 ? "project" : "projects"}`;
       emptyState.classList.toggle("visible", visible === 0);
+    };
+
+    const choose = (tab) => {
+      group = tab.dataset.group;
+      search.value = "";
+      showProjects();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => choose(tab));
+      tab.addEventListener("keydown", (e) => {
+        const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        choose(next);
+        next.focus();
+      });
     });
+    search.addEventListener("input", showProjects);
+    tabBar.hidden = false;
+    showProjects();
   </script>
 </body>
 </html>
